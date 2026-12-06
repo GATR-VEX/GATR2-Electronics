@@ -103,7 +103,7 @@ and [records/](include/records/), compiled on the Brain too.
 3. A new connector kind, if needed, in `ports.h`.
 4. The object and its pointer in `config.h`.
 5. On the Brain: a `RecordDecoder` for the type in GATR2-Override
-   `lib/locaGATR`.
+   `lib/locaGATR/include/locagatr/sources/control_board_source.h`.
 
 ## Pins
 
