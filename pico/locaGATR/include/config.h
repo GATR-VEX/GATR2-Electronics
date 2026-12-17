@@ -5,6 +5,7 @@
 #include <stdint.h>
 
 #include "ports.h"
+#include "sensor_acquisition/sensors/bmi088_sensor.h"
 #include "sensor_acquisition/sensors/quadrature_encoder_sensor.h"
 #include "sensor_acquisition/sensor_acquisition.h"
 
@@ -18,6 +19,10 @@ inline sensor_acquisition::QuadratureEncoderSensor tw2({ports::kTW2});
 
 // Updated and reported in this order.
 inline sensor_acquisition::Sensor* const kSensors[] = {&tw0, &tw1, &tw2};
+
+// Status line only, not sent to the Brain.
+inline sensor_acquisition::Bmi088Sensor imu1({ports::kIMU1});
+inline sensor_acquisition::Sensor* const kStatusOnly[] = {&imu1};
 
 // Link to the Brain: one READINGS frame every kStreamPeriodUs. Same baud on
 // the Brain (gatr2::Robot::board_baud).

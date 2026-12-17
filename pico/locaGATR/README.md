@@ -44,8 +44,13 @@ nothing the original Pico lacks.
 Status line, once a second:
 
 ```text
-locagatr boot=3F2A loops=180000/s frames=500/s left_out=0 | TW0=1520 | TW1=-87 | TW2=0
+locagatr boot=3F2A loops=180000/s frames=500/s left_out=0 | TW0=1520 | TW1=-87 | TW2=0 | IMU1 ok 412 reads gyro +0.1 -0.2 +0.0 dps accel +0.01 -0.02 +1.00 g
 ```
+
+`IMU1` is the BMI088 on the IMU connector, status line only for now: nothing
+from it goes to the Brain. Unplugged or miswired it reads
+`IMU1 NOT READING gyro 0x68 no answer, accel 0x18 no answer` and is tried
+again every second.
 
 ## Sensors
 

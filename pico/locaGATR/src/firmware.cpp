@@ -19,6 +19,7 @@ namespace
 constexpr size_t kSensorCount = std::size(cfg::kSensors);
 static_assert(kSensorCount <= sensor_acquisition::kMaxSensors,
               "more sensors than a SensorMap holds");
+constexpr size_t kStatusOnlyCount = std::size(cfg::kStatusOnly);
 
 uint16_t            g_boot_id = 0; // random per boot, so the Brain sees a restart
 brainlink::Streamer g_streamer(cfg::kStreamPeriodUs);
@@ -50,12 +51,17 @@ void begin() {
     pinMode(ports::kLed, OUTPUT);
     brainlink::begin(cfg::kBaud);
     sensor_acquisition::beginAll(cfg::kSensors, kSensorCount);
+    sensor_acquisition::beginAll(cfg::kStatusOnly, kStatusOnlyCount);
     g_boot_id = randomBootId();
 }
 
 sensor_acquisition::SensorMap readSensors() {
     ++g_loops;
-    return sensor_acquisition::readAll(cfg::kSensors, kSensorCount, time_us_64());
+    const uint64_t now_us = time_us_64();
+    for (auto* sensor : cfg::kStatusOnly) {
+        sensor->update(now_us);
+    }
+    return sensor_acquisition::readAll(cfg::kSensors, kSensorCount, now_us);
 }
 
 const brainlink::Stats& streamToBrain(const sensor_acquisition::SensorMap& sensors) {
@@ -88,6 +94,12 @@ void logStatus(const sensor_acquisition::SensorMap& sensors, const brainlink::St
     for (size_t i = 0; i < sensors.count; ++i) {
         char text[96];
         cfg::kSensors[i]->describe(text, sizeof(text));
+        line.append(" | ");
+        line.append(text);
+    }
+    for (const auto* sensor : cfg::kStatusOnly) {
+        char text[160];
+        sensor->describe(text, sizeof(text));
         line.append(" | ");
         line.append(text);
     }
