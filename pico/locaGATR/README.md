@@ -30,6 +30,17 @@ pio device monitor
 
 This builds for a Pico 2. Original Pico: `pio run -e control_board_v1`.
 
+One file for either board:
+
+```sh
+pio run -e control_board_v1 -e control_board_v1_pico2
+```
+
+writes `.pio/build/locaGATR.uf2`, the Pico build followed by the Pico 2 build.
+Drag it onto either board in BOOTSEL mode; each one takes only its own half
+([scripts/universal_uf2.py](scripts/universal_uf2.py)). The firmware uses
+nothing the original Pico lacks.
+
 Status line, once a second:
 
 ```text
