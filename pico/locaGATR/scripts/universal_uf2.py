@@ -22,7 +22,7 @@ def write_universal(target, source, env):
     parts = [build_uf2(RP2040_ENV), build_uf2(RP2350_ENV)]
     missing = [p for p in parts if not isfile(p)]
     if missing:
-        print("locaGATR.uf2 not written, build both envs: pio run -e %s -e %s" % (RP2040_ENV, RP2350_ENV))
+        print("locaGATR.uf2 waits for %s" % ", ".join(missing))
         return
 
     out = join(env.subst("$PROJECT_BUILD_DIR"), "locaGATR.uf2")
@@ -40,4 +40,4 @@ def write_universal(target, source, env):
     print("Wrote %s, Pico + Pico 2%s" % (out, note))
 
 
-env.AddPostAction("$BUILD_DIR/${PROGNAME}.elf", write_universal)
+env.AddPostAction("$BUILD_DIR/${PROGNAME}.elf", env.VerboseAction(write_universal, "Joining UF2s"))
